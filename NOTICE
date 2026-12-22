@@ -1,0 +1,6 @@
+NEFS reference implementation
+Copyright 2026 Calvin Hancock
+
+This product includes software licensed under the Apache License, Version 2.0
+(see LICENSE). The NEFS specification in spec/ is licensed separately under
+CC BY 4.0 (see spec/LICENSE.md).
