@@ -6,3 +6,5 @@ dist/
 .venv/
 scripts/.cache/
 scripts/out/
+node_modules/
+*.tgz

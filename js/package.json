@@ -1,0 +1,25 @@
+{
+  "name": "nefs",
+  "version": "1.0.0",
+  "description": "NEFS 1.0: a phoneme data type. One byte per speech sound, with the sound's features in its bits. JavaScript implementation, no dependencies.",
+  "type": "module",
+  "main": "./nefs.mjs",
+  "types": "./nefs.d.mts",
+  "exports": {
+    ".": {
+      "types": "./nefs.d.mts",
+      "default": "./nefs.mjs"
+    }
+  },
+  "files": ["nefs.mjs", "nefs.d.mts", "README.md", "LICENSE", "NOTICE"],
+  "scripts": {
+    "test": "node test/vectors.test.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["phonetics", "ipa", "phoneme", "linguistics", "phonology", "speech", "encoding", "nefs"],
+  "author": "Calvin Hancock",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Nivlahk/nefsa#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/Nivlahk/nefsa.git", "directory": "js" },
+  "bugs": "https://github.com/Nivlahk/nefsa/issues"
+}

@@ -11,15 +11,16 @@ k  = 0x83   velar, voiceless stop
 t͡ʃ = 0x53   postalveolar affricate
 ```
 
-This repository holds the **NEFS 1.0 specification** (byte table frozen) and its **reference implementation** in Python.
+This repository holds the **NEFS 1.0 specification** (byte table frozen), its **reference implementation** in Python, a **JavaScript implementation**, and the **conformance vectors** that every implementation must pass.
 
 ## Install
 
 ```bash
-pip install nefs
+pip install nefs     # Python 3.8+
+npm install nefs     # JavaScript: browsers, Node 18+, Deno, Bun
 ```
 
-No dependencies; Python 3.8 or later.
+No dependencies in either.
 
 ## Use
 
@@ -33,6 +34,16 @@ nefs.encode("xan˥˩ku˧˥").hex()          # tones move in front of their sylla
 nefs.features(0x53)                    # {'class': 'affricate', 'place': 'postalveolar', 'voiced': False, ...}
 nefs.validate(bytes.fromhex("de43"))   # [(0, 'E_ORPHAN', 'modifier 0xDE has no sound before it in its word')]
 nefs.is_lossless("kʷʰ")                # True
+```
+
+In JavaScript (same behaviour, JavaScript names; see [`js/README.md`](js/README.md)):
+
+```js
+import * as nefs from "nefs";
+
+nefs.toHex(nefs.encode("ˈtʃɝtʃ"));        // "0053c60853"
+nefs.decode(nefs.fromHex("0053c60853"));   // "ˈt͡ʃɜ˞t͡ʃ"
+nefs.features(0x53).class;                 // "affricate"
 ```
 
 From the shell:
@@ -62,11 +73,20 @@ The last row is the point of the design: because a sound's place and manner sit 
 
 [`spec/NEFS_Specification_1_0.md`](spec/NEFS_Specification_1_0.md) (also as PDF) defines the byte layer, the structure layer (segments, syllables, canonical form, validity) and IPA interchange. Where the spec and this code disagree, the spec wins. The 1.0 byte table is frozen: later versions may give free bytes a meaning but never move or redefine an assigned one.
 
+## Conformance
+
+[`spec/conformance/nefs-1.0-vectors.json`](spec/conformance/README.md) defines correct behaviour: the meaning of all 256 byte values and the results of encoding, decoding, canonical form, validation and the lossless check on 4,195 IPA strings and 3,783 byte sequences. An implementation in any language conforms when it reproduces every field. Both implementations here pass all 8,235 checks.
+
+## How NEFS changes
+
+Assigned bytes never change meaning, in any future version. Free bytes are assigned only through a public proposal. See [GOVERNANCE.md](GOVERNANCE.md).
+
 ## Tests
 
 ```bash
 pip install -e ".[test]"
-pytest
+pytest                  # includes the conformance vectors
+cd js && npm test       # the JavaScript implementation against the same vectors
 python scripts/phoible_eval.py --converter src/nefs/_core.py   # coverage on PHOIBLE (downloads it once)
 ```
 

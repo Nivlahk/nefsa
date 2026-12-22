@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22
+
+No change to the specification or the byte table.
+
+- **JavaScript implementation** (`js/`, npm package `nefs` 1.0.0): the full API of the reference implementation, no dependencies, TypeScript types.
+- **Conformance vectors** (`spec/conformance/nefs-1.0-vectors.json`): 256 byte values, 4,195 IPA strings and 3,783 byte sequences with their expected results; both implementations pass all 8,235 checks. `scripts/make_vectors.py` regenerates them reproducibly.
+- **GOVERNANCE.md**: assigned bytes never change; free bytes are assigned through a public proposal (issue template included).
+
 ## 1.0.0 — 2026-12-21
 
 First release of the specification with its byte table frozen, and of the
