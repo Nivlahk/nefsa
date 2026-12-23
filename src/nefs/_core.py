@@ -203,6 +203,7 @@ def phoneme_class(b: int) -> str:
     if region != "consonant": return region
     if b in AFFRICATE_BYTES: return "affricate"
     if b in (0x46, 0x47): return "lateral fricative"
+    if b == 0x2A: return "approximant"          # ɥ sits in the lateral row (spec §4 exception)
     return _ROW_CLASS[b & 0x0F]
 
 
@@ -213,7 +214,7 @@ def manner(b: int) -> int: return b & 0x0F
 PLACES = ("", "bilabial", "labiodental", "dental", "alveolar", "postalveolar",
           "retroflex", "palatal", "velar", "uvular", "pharyngeal", "epiglottal", "glottal")
 # Spec §4 exception table: bytes whose nibbles give the wrong place
-_PLACE_EXCEPTIONS = {0x17: "labial-velar", 0x77: "palatal-velar", 0x56: "alveolo-palatal",
+_PLACE_EXCEPTIONS = {0x17: "labial-velar", 0x19: "labial-velar", 0x77: "palatal-velar", 0x56: "alveolo-palatal",
                      0x57: "alveolo-palatal", 0x2A: "labial-palatal"}
 # Spec §5 row 8: non-cardinal vowels are not read from the bits
 _ROW8_VOWELS = {0xA8: ("near-close", "front", False), 0xB8: ("near-close", "front", True),

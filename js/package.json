@@ -1,6 +1,6 @@
 {
   "name": "nefs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "NEFS 1.0: a phoneme data type. One byte per speech sound, with the sound's features in its bits. JavaScript implementation, no dependencies.",
   "type": "module",
   "main": "./nefs.mjs",

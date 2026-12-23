@@ -41,8 +41,8 @@ from ._core import (
 )
 from ._core import _NEFS_TO_IPA
 
-__version__ = "1.0.0"
-SPEC_VERSION = "1.0"
+__version__ = "1.0.1"
+SPEC_VERSION = "1.0.1"
 
 _converter = NEFSConverter()
 

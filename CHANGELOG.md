@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 (2026-12-23)
+
+Feature corrections. No byte, canonical form or validity rule changes: data encoded with 1.0.0 decodes the same.
+
+- **w (`0x19`) is labial-velar**, like ʍ. The 1.0 exception table missed it (spec 1.0.1, §4).
+- **ɥ (`0x2A`) has class `approximant`**, as spec §4 always said. Both implementations returned `lateral`.
+- Tests now check every row of the spec's exception table directly. The conformance vectors could not catch the ɥ error because they are generated from the reference implementation; they are regenerated with both corrections.
+
 ## 2026-12-22
 
 No change to the specification or the byte table.

@@ -1,6 +1,6 @@
 # NEFS 1.0 Specification
 
-Dec 21, 2026 · Niv
+Version 1.0.1 · Dec 23, 2026 · Niv
 
 ## 1 Overview
 
@@ -116,7 +116,7 @@ Rows 6–7 hold a second fricative pair where a column needs one. Their extra fe
 | `0x22` `0x23` | b͡v p͡f | labiodental stop | labiodental affricate |
 | `0x32` `0x33` | d̪͡ð t̪͡θ | dental stop | dental affricate |
 | `0x52` `0x53` | d͡ʒ t͡ʃ | postalveolar stop | postalveolar affricate |
-| `0x17` | ʍ | bilabial | labial-velar |
+| `0x17` `0x19` | ʍ w | bilabial | labial-velar |
 | `0x77` | ɧ | palatal | palatal-velar |
 | `0x56` `0x57` | ʑ ɕ | postalveolar | alveolo-palatal |
 | `0x46` `0x47` | ɮ ɬ | central fricative | lateral fricative |
@@ -373,6 +373,12 @@ When stress is unknown, a flap is excused only before ə, ɚ, ɪ, i or o.
 
 ## 12 Changes
 
+### 12.0 1.0.1 (Dec 23, 2026)
+
+A correction to one feature value. No byte, canonical form or validity rule changes, so data encoded with 1.0 is unaffected.
+
+- w (`0x19`) joins the exception table (§4) as labial-velar, like its voiceless partner ʍ. 1.0 left it as bilabial by oversight.
+
 ### 12.1 1.0 (Dec 21, 2026)
 
 | Area | v4.2 | 1.0 |
@@ -439,7 +445,7 @@ v4 changes 38 byte entries (25 moved, 8 new, 5 respelled) and adds the whole str
 | Syllable separators | One: `0x1F`, spelled "." (§6). |
 | Odd entries ɣˤ ʲʲ ˤˤ ʰʰ | Retired; their cells now hold ˠ, ̹, ̜, ̽. |
 | Effects | Reserved (§7). |
-| Feature exceptions | The 19 bytes of §4 and §5 stay; they mark where speech does not fit a 16 × 16 grid. |
+| Feature exceptions | The 20 bytes of §4 and §5 stay; they mark where speech does not fit a 16 × 16 grid. |
 | Tone placement | Before the syllable, like all syllable information (§8.4). |
 | Upstep | `0xE3` ꜛ. |
 | Pre-modified sounds | Out of scope. |

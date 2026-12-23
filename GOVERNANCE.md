@@ -14,6 +14,7 @@ NEFS is meant to be built on, so it has to hold still. These are the rules for c
 | A free byte gets a meaning | 1.x (minor) | Public proposal, below |
 | A new alias for input (e.g. another spelling of an existing sound) | 1.x | Public proposal |
 | Clearer wording of the spec, with no change in behaviour | 1.0.x (patch) | Pull request |
+| Correcting a wrong feature value of an assigned byte (its meaning and spelling stay) | 1.0.x (patch) | Issue, with evidence; new vectors |
 | A fix where an implementation disagrees with the spec | implementation release | Issue or pull request; the spec wins |
 | A change to the canonical form, validity rules or structure layer | 2.0 only | Public proposal, with a migration note |
 

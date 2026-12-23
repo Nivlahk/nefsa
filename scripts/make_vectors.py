@@ -104,7 +104,7 @@ for x in range(256):
                         "features": {k: v for k, v in f.items() if k != "byte"}})
 
 doc = {
-    "spec": "NEFS 1.0",
+    "spec": f"NEFS {nefs.SPEC_VERSION}",
     "about": "Conformance vectors: every NEFS 1.0 implementation must reproduce every field below. "
              "See README.md in this folder for what each field means.",
     "generated_by": f"nefs {nefs.__version__} (Python reference implementation), scripts/make_vectors.py",
